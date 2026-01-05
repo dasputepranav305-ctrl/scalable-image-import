@@ -1,0 +1,18 @@
+<h2>Google Drive Image Import</h2>
+
+<input id="url" placeholder="Drive Folder URL" />
+<button onclick="send()">Import</button>
+
+<script>
+    function send() {
+        fetch("http://localhost:8000/import/google-drive", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                folder_url: document.getElementById("url").value
+            })
+        })
+    }
+</script>
